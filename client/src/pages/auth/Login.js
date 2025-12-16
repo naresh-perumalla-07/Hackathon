@@ -4,6 +4,7 @@ import Spinner from "./../../components/shared/Spinner";
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
 import { handleLogin } from "../../services/authService";
+import "./auth.css"; // Import the new CSS
 
 const Login = () => {
   const { loading, error } = useSelector((state) => state.auth);

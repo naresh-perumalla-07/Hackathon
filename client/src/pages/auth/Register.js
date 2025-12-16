@@ -4,6 +4,7 @@ import Spinner from "../../components/shared/Spinner";
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
 import { handleRegister } from "../../services/authService";
+import "./auth.css"; // Import the new CSS
 
 const Register = () => {
   const { loading, error } = useSelector((state) => state.auth);
@@ -101,6 +102,7 @@ const Register = () => {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       required
+                      placeholder="Enter full name"
                     />
                   </div>
                 )}
@@ -114,6 +116,7 @@ const Register = () => {
                       value={hospitalName}
                       onChange={(e) => setHospitalName(e.target.value)}
                       required
+                      placeholder="Enter hospital name"
                     />
                   </div>
                 )}
@@ -127,13 +130,14 @@ const Register = () => {
                       value={organisationName}
                       onChange={(e) => setOrganisationName(e.target.value)}
                       required
+                      placeholder="Enter organisation name"
                     />
                   </div>
                 )}
 
                 {/* Common Fields */}
-                <div className="row">
-                  <div className="col-md-6">
+                <div className="row" style={{ display: 'flex', gap: '1rem' }}>
+                  <div className="col-md-6" style={{ flex: 1 }}>
                     <div className="form-group-custom">
                       <label>Email</label>
                       <input
@@ -142,10 +146,11 @@ const Register = () => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
+                        placeholder="Enter email"
                       />
                     </div>
                   </div>
-                  <div className="col-md-6">
+                  <div className="col-md-6" style={{ flex: 1 }}>
                     <div className="form-group-custom">
                       <label>Password</label>
                       <input
@@ -154,13 +159,14 @@ const Register = () => {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
+                        placeholder="Enter password"
                       />
                     </div>
                   </div>
                 </div>
 
-                <div className="row">
-                  <div className="col-md-6">
+                <div className="row" style={{ display: 'flex', gap: '1rem' }}>
+                  <div className="col-md-6" style={{ flex: 1 }}>
                     <div className="form-group-custom">
                       <label>Phone</label>
                       <input
@@ -169,17 +175,19 @@ const Register = () => {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         required
+                        placeholder="Enter phone number"
                       />
                     </div>
                   </div>
-                  <div className="col-md-6">
+                  <div className="col-md-6" style={{ flex: 1 }}>
                     <div className="form-group-custom">
-                      <label>Website (Opt)</label>
+                      <label>Website (Optional)</label>
                       <input
                         type="text"
                         className="form-input-custom"
                         value={website}
                         onChange={(e) => setWebsite(e.target.value)}
+                        placeholder="Enter website URL"
                       />
                     </div>
                   </div>
@@ -193,6 +201,7 @@ const Register = () => {
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     required
+                    placeholder="Enter full address"
                   ></textarea>
                 </div>
 

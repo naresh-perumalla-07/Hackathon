@@ -1,0 +1,99 @@
+.sidebar {
+  min-height: 100vh;
+  /* background: linear-gradient(180deg, #2c3e50 0%, #000000 100%); */
+  background: linear-gradient(to bottom, var(--secondary), #1a252f);
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
+  color: white;
+  padding-top: 20px;
+  position: fixed;
+  left: 0;
+  top: 80px; /* Below navbar */
+  width: 250px;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.menu {
+  margin-top: 2rem;
+  padding: 0 1rem;
+}
+
+.menu-item {
+  margin-bottom: 10px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.menu-item a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  font-weight: 500;
+  gap: 15px;
+}
+
+.menu-item i {
+  font-size: 1.1rem;
+  width: 20px;
+  text-align: center;
+}
+
+.menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateX(5px);
+}
+
+.menu-item:hover a {
+  color: white;
+}
+
+/* Active State */
+.active {
+  background-color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.active a {
+  color: var(--secondary) !important;
+  font-weight: 600;
+}
+
+.active i {
+  color: var(--primary);
+}
+
+/* Adjust main content to accommodate fixed sidebar */
+.content {
+  margin-left: 250px;
+  padding: 2rem;
+  margin-top: 80px; /* Below navbar */
+  min-height: calc(100vh - 80px);
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 80px;
+  }
+  
+  .menu-item a span {
+    display: none;
+  }
+  
+  .menu-item a {
+    justify-content: center;
+    padding: 15px;
+  }
+  
+  .menu-item i {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  
+  .content {
+    margin-left: 80px;
+  }
+}
